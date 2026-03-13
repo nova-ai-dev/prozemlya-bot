@@ -1,0 +1,24 @@
+[Unit]
+Description=Prozemlya Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/prozemlya-bot
+EnvironmentFile=/opt/prozemlya-bot/.env
+ExecStart=/opt/prozemlya-bot/prozemlya-bot
+Restart=always
+RestartSec=5
+User=prozemlya
+Group=prozemlya
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/prozemlya-bot
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+services:
+  prozemlya-bot:
+    build: .
+    container_name: prozemlya-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Can be overridden in .env
+      GEOJSON_DIR: /data/geojson
+    volumes:
+      - ./data/geojson:/data/geojson:ro
